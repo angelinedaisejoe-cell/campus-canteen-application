@@ -1,0 +1,9 @@
+food_id,food_name,category,shop_id,price,availability,is_new,image_path
+F01,Masala Dosa,Breakfast,S01,60,Available,False,assets/food_images/masala_dosa.jpg
+F02,Idli,Breakfast,S01,40,Available,False,assets/food_images/idli.jpg
+F03,Veg Burger,Snacks,S02,80,Available,False,assets/food_images/burger.jpg
+F04,French Fries,Snacks,S02,70,Available,False,assets/food_images/french_fries.jpg
+F05,Fresh Orange Juice,Beverages,S03,50,Available,False,assets/food_images/Orangejuice.jpg
+F06,Chocolate Milkshake,Beverages,S03,80,Available,True,assets/food_images/chocolate_milkshake.jpg
+F07,Paneer Roll,Lunch,S04,90,Available,True,assets/food_images/paneer_roll.jpg
+F08,Vegetable Sandwich,Snacks,S04,60,Sold Out,False,assets/food_images/veg_sandwich.jpg

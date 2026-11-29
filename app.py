@@ -542,6 +542,20 @@ food_details = foods.merge(
 if "favourites" not in st.session_state:
     st.session_state.favourites = set()
 
+def resolve_image(path):
+    """Return a real image path, ignoring case and backslashes, or None."""
+    if not isinstance(path, str) or not path.strip():
+        return None
+    path = path.replace("\\", "/")
+    if os.path.exists(path):
+        return path
+    folder, name = os.path.split(path)
+    folder = folder or "."
+    if os.path.isdir(folder):
+        for f in os.listdir(folder):
+            if f.lower() == name.lower():
+                return os.path.join(folder, f)
+    return None
 
 @st.cache_data
 def load_square_food_image(image_path):
@@ -573,12 +587,8 @@ def food_image_with_location(food, key, size="sm", fallback="No image"):
     Uses st.popover, which opens in the browser without re-running the app,
     so there is no loading or page refresh.
     """
-    image_path = food.get("image_path", "")
-    has_image = (
-        pd.notna(image_path)
-        and isinstance(image_path, str)
-        and os.path.exists(image_path)
-    )
+    image_path = resolve_image(food.get("image_path", ""))
+    has_image = image_path is not None
 
     if not has_image:
         st.caption(fallback)
@@ -966,8 +976,8 @@ if page == "Home":
         for i, category in enumerate(category_images):
             with columns[i]:
                 with st.container(border=True, key=f"card_cat_{i}"):
-                    image_path = category_images[category]
-                    if os.path.exists(image_path):
+                    image_path = resolve_image(category_images[category])
+                    if image_path:
                         st.image(
                             load_category_image(image_path),
                             width="stretch",
@@ -1036,8 +1046,8 @@ if page == "Home":
                 with col:
                     with st.container(border=True, key=f"card_home_shop_{shop_key}"):
                         # optional photo: assets/shop_images/<shop_id>.jpg
-                        shop_image = f"assets/shop_images/{shop_key}.jpg"
-                        if os.path.exists(shop_image):
+                        shop_image = next((p for ext in ("jpg", "jpeg", "png")if (p := resolve_image(f"assets/shop_images/{shop_key}.{ext}"))),None,)
+                        if shop_image:
                             st.image(
                                 load_category_image(shop_image),
                                 width="stretch",
